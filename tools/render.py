@@ -6,6 +6,7 @@ and written out relative to each page, so the same files work locally and
 under a GitHub Pages project subpath. External URLs are left unchanged.
 """
 
+import json
 import os
 import re
 from pathlib import Path
@@ -78,6 +79,71 @@ ONE_EURO = (
     "a otkazuju kad god žele."
 )
 MAIL = "mailto:podrska@vladsdigital.com"
+SITE = "https://granicg-cloud.github.io/vladsdigital-redizajn"
+OG_IMAGE = f"{SITE}/assets/img/og.jpg"
+SAME_AS = [
+    "https://vladsdigital.com/",
+    "https://www.instagram.com/vladsdigital/",
+    "https://www.tiktok.com/@vladsdigital",
+    "https://www.youtube.com/@vladsdigital",
+    "https://www.linkedin.com/in/vladsdigital/",
+    "https://www.facebook.com/@vladsdigital/",
+]
+
+
+def attr(text):
+    return (
+        text.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+    )
+
+
+def graph(*nodes):
+    return {"@context": "https://schema.org", "@graph": list(nodes)}
+
+
+def person_node():
+    return {
+        "@type": "Person",
+        "name": "Vladimir Stanković",
+        "url": "https://vladsdigital.com/",
+        "sameAs": SAME_AS,
+    }
+
+
+def podcast_node():
+    return {
+        "@type": "PodcastSeries",
+        "name": "Biznis priče",
+        "url": "https://biznisprice.com/",
+        "author": {"@type": "Person", "name": "Vladimir Stanković"},
+        "sameAs": [
+            "https://www.youtube.com/channel/UCEASCzL4XbzCFu8JhryzkNg",
+            "https://open.spotify.com/show/7axhwOyQ2EtRyIFbvIASvb",
+            "https://podcasts.apple.com/us/podcast/biznis-pri%C4%8De/id1536311655",
+        ],
+    }
+
+
+def course_node():
+    return {
+        "@type": "Course",
+        "name": "Claude Turbo Starter",
+        "description": "Video kurs na srpskom. Redovna cena 97 evra, jednom. Doživotni pristup.",
+        "inLanguage": "sr",
+        "provider": {
+            "@type": "Person",
+            "name": "Vladimir Stanković",
+            "url": "https://vladsdigital.com/",
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "97",
+            "priceCurrency": "EUR",
+            "url": "https://vladsdigital.com/sp/claude-turbo-starter/",
+        },
+    }
 
 
 def btn(href, label):
@@ -120,7 +186,7 @@ def header(current):
     primary = f"""
 <nav class="primary" aria-label="Glavno">
   <a href="/#programi"{mark("home-programi")}>Programi</a>
-  <a href="/#podkast"{mark("home-podkast")}>Projekti</a>
+  <a href="/#projekti"{mark("home-podkast")}>Projekti</a>
   <a href="/#o-meni"{mark("home-o-meni")}>O meni</a>
   <a class="nav-out" href="{CIRCLE}">Već si član? Uđi u zajednicu</a>
 </nav>
@@ -166,7 +232,7 @@ def footer():
         <li><a href="mailto:podrska@vladsdigital.com">podrska@vladsdigital.com</a></li>
       </ul>
     </section>
-    <p class="fine">Ovo je predlog redizajna. Kupovina i prijave idu na postojeće stranice vladsdigital.com. Fotografije su javni materijal sa vladsdigital.com i biznisprice.com.</p>
+    <p class="fine">Predlog redizajna za takmičenje. Kupovina ostaje na vladsdigital.com. Fotografije su sa tih strana i sa biznisprice.com.</p>
     <p class="fine fine-links">
       <a href="https://vladsdigital.com/politika-privatnosti/">Politika privatnosti</a>
       <a href="https://vladsdigital.com/uslovi-koriscenja/">Uslovi korišćenja</a>
@@ -176,23 +242,48 @@ def footer():
 """
 
 
-def document(title, description, current, main, preload_hero=False):
+def document(title, description, current, main, preload_hero=False, path="", jsonld=None):
     hero = ""
     if preload_hero:
         hero = '<link rel="preload" href="/assets/img/podkast.webp" as="image" type="image/webp" fetchpriority="high">'
+    canonical = f"{SITE}/" if not path else f"{SITE}/{path}"
+    safe_title = attr(title)
+    safe_desc = attr(description)
+    linked = ""
+    if jsonld:
+        linked = (
+            '<script type="application/ld+json">'
+            + json.dumps(jsonld, ensure_ascii=False)
+            + "</script>"
+        )
     return f"""<!DOCTYPE html>
 <html lang="sr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content="{description}">
+  <title>{safe_title}</title>
+  <meta name="description" content="{safe_desc}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:title" content="{safe_title}">
+  <meta property="og:description" content="{safe_desc}">
+  <meta property="og:image" content="{OG_IMAGE}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vladimir Stanković u studiju podkasta.">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sr_RS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{safe_title}">
+  <meta name="twitter:description" content="{safe_desc}">
+  <meta name="twitter:image" content="{OG_IMAGE}">
   <meta name="theme-color" content="#141210">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bc-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/bc-normal-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   {hero}
   <link rel="stylesheet" href="/css/site.css">
+  {linked}
 </head>
 <body>
   <!-- service · editorial rundown · dark amber · Barlow Condensed + Public Sans -->
@@ -223,7 +314,7 @@ HOME = document(
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <h1><span class="given">Vladimir</span>Stanković</h1>
+        <h1 aria-label="Vladimir Stanković"><span class="given">Vladimir</span><span class="sr-only"> </span><span class="surname">Stanković</span></h1>
         <p class="lede">Praktične AI edukacije na srpskom za preduzetnike. Nauči da koristiš Claude u svakodnevnom poslu ili napravi automatizaciju uz podršku zajednice.</p>
         <div class="actions">
           {btn("/#izbor", "Pronađi program za sebe")}
@@ -304,9 +395,9 @@ HOME = document(
   </div>
 </section>
 
-<section class="band" id="podkast">
+<section class="band" id="projekti">
   <div class="wrap">
-    <h2>Biznis priče</h2>
+    <h2 id="podkast">Biznis priče</h2>
     <div class="split podkast-split">
       <blockquote class="pull">
         <p>Podkast Biznis priče nastao je iz razgovora uz kafu i pivo koje praktikujem sa svojim mentorima i ljudima od kojih učim. To su oni razgovori o kojima razmišljate narednih nedelju dana.</p>
@@ -329,8 +420,8 @@ HOME = document(
   <div class="wrap split">
     <div>
       <h2>Konferencija</h2>
-      <p class="date">2.–3. april</p>
-      <p class="fact">2026. Hotel Zepter, Vrnjačka Banja. Izdanje je održano.</p>
+      <p class="date">Održano<br>2.–3. aprila 2026.</p>
+      <p class="fact">Hotel Zepter, Vrnjačka Banja. Sajt konferencije sada ima listu čekanja za 2027, AI i Biznis. Datum tog izdanja nije objavljen.</p>
       <blockquote>
         <p>Pitao sam se zašto u Srbiji ne postoji biznis konferencija sa zanimljivim gostima, organizovanim umrežavanjem i dobrim provodom.</p>
       </blockquote>
@@ -399,11 +490,14 @@ HOME = document(
 </section>
 """,
     preload_hero=True,
+    jsonld=graph(person_node(), podcast_node(), course_node()),
 )
 
 
-def stub(title, description, current, h1, lede, facts, actions, extra=""):
+def stub(title, description, current, h1, lede, facts, actions, extra="", path="", jsonld=None):
     items = "\n".join(f"<li>{item}</li>" for item in facts)
+    if jsonld is None:
+        jsonld = graph(person_node())
     return document(
         f"{title} — Vladimir Stanković",
         description,
@@ -420,6 +514,8 @@ def stub(title, description, current, h1, lede, facts, actions, extra=""):
   </div>
 </div>
 """,
+        path=path,
+        jsonld=jsonld,
     )
 
 
@@ -439,6 +535,7 @@ PAGES = {
         ],
         btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se")
         + f'\n<a class="text-link" href="{CIRCLE}">Uđi u zajednicu</a>',
+        path="programi/ai-profit-lab/",
     ),
     "programi/claude-turbo-starter/index.html": stub(
         "Claude Turbo Starter",
@@ -462,6 +559,8 @@ PAGES = {
   <figcaption>Primer zadatka sa <a href="https://vladsdigital.com/sp/claude-turbo-starter/">stranice kursa</a>.</figcaption>
 </figure>
 """,
+        path="programi/claude-turbo-starter/",
+        jsonld=graph(person_node(), course_node()),
     ),
     "programi/70-claude-eksperata/index.html": stub(
         "70 Claude Eksperata",
@@ -475,6 +574,7 @@ PAGES = {
             "Pokrivaju marketing, prodaju, sadržaj, analizu i operacije. Mesečne pretplate nema.",
         ],
         btn("https://vladsdigital.com/sp/70-claude-eksperata/", "Otvori ponudu"),
+        path="programi/70-claude-eksperata/",
     ),
     "programi/infocash-akcelerator/index.html": stub(
         "InfoCash Akcelerator",
@@ -487,6 +587,7 @@ PAGES = {
             "Sledeći upis ide preko mejla podrska@vladsdigital.com.",
         ],
         f'<a class="text-link" href="{MAIL}">Piši nam za sledeći upis</a>',
+        path="programi/infocash-akcelerator/",
     ),
     "programi/instagram-dominacija/index.html": stub(
         "Instagram Dominacija 2.0",
@@ -502,6 +603,7 @@ PAGES = {
         ],
         btn("https://vladsdigital.com/checkouts/igd-2-0-checkout/", "Naruči priručnik")
         + '\n<a class="text-link" href="https://vladsdigital.com/sp/instagram-dominacija-2-0/">Otvori stranicu ponude</a>',
+        path="programi/instagram-dominacija/",
     ),
     "projekti/biznis-price-podkast/index.html": stub(
         "Biznis priče, podkast",
@@ -519,20 +621,23 @@ PAGES = {
         + '\n<a class="text-link" href="https://www.youtube.com/channel/UCEASCzL4XbzCFu8JhryzkNg">YouTube</a>'
         + '\n<a class="text-link" href="https://open.spotify.com/show/7axhwOyQ2EtRyIFbvIASvb">Spotify</a>'
         + '\n<a class="text-link" href="https://www.instagram.com/biznisprice/">Instagram podkasta</a>',
+        path="projekti/biznis-price-podkast/",
+        jsonld=graph(person_node(), podcast_node()),
     ),
     "projekti/biznis-price-konferencija/index.html": stub(
         "Biznis priče, konferencija",
-        "Konferencija Biznis priče, 2. i 3. april 2026, Hotel Zepter, Vrnjačka Banja. Izdanje je održano.",
+        "Izdanje 2. i 3. aprila 2026, Hotel Zepter, Vrnjačka Banja, je održano. Lista čekanja za 2027 nema objavljen datum.",
         "kon",
         "Konferencija",
-        "2. i 3. april 2026, Hotel Zepter, Vrnjačka Banja. To izdanje je održano.",
+        "Održano 2.–3. aprila 2026, Hotel Zepter, Vrnjačka Banja.",
         [
             "Povod, njegovim rečima: u Srbiji nije bilo biznis konferencije sa zanimljivim gostima, organizovanim umrežavanjem i dobrim provodom.",
             "Prve godine 600 preduzetnika u Novom Sadu, godinu dana kasnije 1500. To su brojevi sa stranice O Vladimiru.",
-            "Zvanični sajt sada vodi ka narednom izdanju. Snimci predavanja imaju zasebnu stranicu za kupovinu.",
+            "Zvanični sajt sada drži listu čekanja za konferenciju 2027, AI i Biznis. Datum i mesto tog izdanja nisu objavljeni. Snimci predavanja imaju zasebnu stranicu.",
         ],
         btn("https://konferencija.biznisprice.com/", "Otvori sajt konferencije")
         + '\n<a class="text-link" href="https://vladsdigital.com/checkouts/checkout-snimci/">Snimci predavanja</a>',
+        path="projekti/biznis-price-konferencija/",
     ),
     "projekti/ai-video-editor/index.html": stub(
         "AI Video Editor",
@@ -547,6 +652,7 @@ PAGES = {
         ],
         btn("https://youtu.be/HckKbjiQT4k", "Pogledaj montažu")
         + '\n<a class="text-link" href="https://www.linkedin.com/posts/vladsdigital_do%C5%A1li-smo-do-toga-da-ceo-youtube-video-montira-activity-7515382663013244929-0YaG">Objava na LinkedInu</a>',
+        path="projekti/ai-video-editor/",
     ),
     "o-meni/index.html": stub(
         "O meni",
@@ -564,10 +670,35 @@ PAGES = {
         ],
         btn("https://vladsdigital.com/o-vladimiru/", "Otvori postojeću stranu")
         + '\n<a class="text-link" href="https://www.instagram.com/vladsdigital/">Instagram</a>',
+        path="o-meni/",
     ),
 }
+
+
+def write_meta():
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\n"
+        f"Sitemap: {SITE}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    locs = [f"{SITE}/"]
+    for rel in PAGES:
+        if rel == "index.html":
+            continue
+        locs.append(f"{SITE}/{rel.removesuffix('index.html')}")
+    body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc in locs:
+        body.append(f"  <url><loc>{loc}</loc></url>")
+    body.append("</urlset>\n")
+    (ROOT / "sitemap.xml").write_text("\n".join(body), encoding="utf-8")
+    print("robots.txt")
+    print("sitemap.xml")
 
 
 if __name__ == "__main__":
     for rel, html in PAGES.items():
         write(rel, html)
+    write_meta()
