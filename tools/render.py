@@ -205,6 +205,7 @@ def header(current):
     <a class="logo" href="/" aria-label="VladsDigital, početna"><span>VLADS</span><span class="logo-box">DIGITAL</span></a>
     <div class="bar-end">
       {primary}
+      <a class="member-link" href="{CIRCLE}">Član? Uđi</a>
       <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="mapa">Sadržaj</button>
     </div>
   </div>
@@ -372,6 +373,9 @@ HOME = document(
         <div>
           <p>Zajednica u kojoj AI prestaje da bude odgovor iz chata i postaje proces, agent i automatizacija.</p>
           <p class="price">{ONE_EURO}</p>
+          <p class="example-label">Primer iz prakse</p>
+          <p>Javni video na kanalu VLADS AI. Naslov je „Ovaj video je montirao AI Agent. Možeš li da primetiš?”. Vladimirov javni primer, nije lekcija Laba.</p>
+          <a class="text-link" href="https://www.youtube.com/watch?v=HckKbjiQT4k">Pogledaj primer</a>
         </div>
         {row_actions("/programi/ai-profit-lab/", btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se"))}
       </article>
@@ -535,6 +539,16 @@ PAGES = {
         ],
         btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se")
         + f'\n<a class="text-link" href="{CIRCLE}">Uđi u zajednicu</a>',
+        extra="""
+<figure class="proof">
+  <h2>Primer iz prakse</h2>
+  <p>Javni video na kanalu VLADS AI. Naslov je „Ovaj video je montirao AI Agent. Možeš li da primetiš?”. Vladimirov javni primer, nije lekcija AI Profit Laba.</p>
+  <a class="thumb-link" href="https://www.youtube.com/watch?v=HckKbjiQT4k">
+    <img src="https://i.ytimg.com/vi/HckKbjiQT4k/hqdefault.jpg" width="480" height="360" alt="Snimak videa čiji je naslov: Ovaj video je montirao AI Agent. Možeš li da primetiš?" loading="lazy">
+    <span>Pogledaj primer</span>
+  </a>
+</figure>
+""",
         path="programi/ai-profit-lab/",
     ),
     "programi/claude-turbo-starter/index.html": stub(
