@@ -57,11 +57,11 @@ MENU = [
         ("home-o-meni", "O meni", "/#o-meni"),
     ]),
     ("Programi", [
-        ("aipl", "AI Profit Lab", "/programi/ai-profit-lab/"),
         ("cts", "Claude Turbo Starter", "/programi/claude-turbo-starter/"),
         ("eks", "70 Claude Eksperata", "/programi/70-claude-eksperata/"),
-        ("ica", "InfoCash Akcelerator", "/programi/infocash-akcelerator/"),
+        ("aipl", "AI Profit Lab", "/programi/ai-profit-lab/"),
         ("igd", "Instagram Dominacija 2.0", "/programi/instagram-dominacija/"),
+        ("ica", "InfoCash Akcelerator", "/programi/infocash-akcelerator/"),
     ]),
     ("Projekti", [
         ("pod", "Biznis priče, podkast", "/projekti/biznis-price-podkast/"),
@@ -71,9 +71,25 @@ MENU = [
     ]),
 ]
 
+CIRCLE = "https://ai-profit-lab.circle.so/"
+# FAQ na /sp/claude-turbo-starter/ i opis proizvoda, ista rečenica na svakom mestu.
+ONE_EURO = (
+    "Kupci kursa mogu da je isprobaju prvi mesec za 1€, zatim 57€ mesečno, "
+    "a otkazuju kad god žele."
+)
+MAIL = "mailto:podrska@vladsdigital.com"
+
 
 def btn(href, label):
     return f'<a class="btn" href="{href}"><span>{label}</span>{CHEV}</a>'
+
+
+def details(href):
+    return f'<a class="text-link" href="{href}">Detalji programa</a>'
+
+
+def row_actions(local, external):
+    return f'<div class="row-action">{details(local)}{external}</div>'
 
 
 def notify(ids):
@@ -106,6 +122,7 @@ def header(current):
   <a href="/#programi"{mark("home-programi")}>Programi</a>
   <a href="/#podkast"{mark("home-podkast")}>Projekti</a>
   <a href="/#o-meni"{mark("home-o-meni")}>O meni</a>
+  <a class="nav-out" href="{CIRCLE}">Već si član? Uđi u zajednicu</a>
 </nav>
 """
     groups = []
@@ -114,7 +131,7 @@ def header(current):
             f'<a href="{href}"{mark(key)}>{name}</a>' for key, name, href in links
         )
         groups.append(f'<p class="menu-label">{label}</p>\n{items}')
-    menu = "\n".join(groups)
+    menu = f'<a href="{CIRCLE}">Već si član? Uđi u zajednicu</a>\n' + "\n".join(groups)
     return f"""
 <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
 <header>
@@ -199,21 +216,17 @@ def write(rel, html):
 
 HOME = document(
     "Vladimir Stanković — programi, podkast i konferencija",
-    "Edukator za preduzetnike. Pet programa, podkast Biznis priče, konferencija i AI Video Editor. Kupovina ide na vladsdigital.com.",
+    "Praktične AI edukacije na srpskom za preduzetnike. Kupovina ide na vladsdigital.com.",
     "home",
     f"""
 <section class="hero">
   <div class="wrap">
-    <div class="hero-grid" data-enter>
+    <div class="hero-grid">
       <div class="hero-copy">
-        <div>
-          <h1><span class="given">Vladimir</span>Stanković</h1>
-          <p class="lede">Edukator za preduzetnike. Domaćin podkasta Biznis priče i osnivač konferencije.</p>
-          <p class="fact">Pet programa ostaje na mapi. Claude Turbo Starter je 97 €, jednom.</p>
-        </div>
+        <h1><span class="given">Vladimir</span>Stanković</h1>
+        <p class="lede">Praktične AI edukacije na srpskom za preduzetnike. Nauči da koristiš Claude u svakodnevnom poslu ili napravi automatizaciju uz podršku zajednice.</p>
         <div class="actions">
-          {btn("/#programi", "Otvori programe")}
-          <a class="text-link" href="/#o-meni">Pročitaj o meni</a>
+          {btn("/#izbor", "Pronađi program za sebe")}
         </div>
       </div>
       <div class="frame">
@@ -223,52 +236,69 @@ HOME = document(
   </div>
 </section>
 
+<section class="band band-short" id="izbor">
+  <div class="wrap">
+    <h2>Gde da kreneš</h2>
+    <div class="paths">
+      <a class="path" href="/#claude-turbo-starter">
+        <p class="path-q">Tek počinjem</p>
+        <p>Claude Turbo Starter. Kurs na srpskom, od osnova. 97 €, jednom.</p>
+      </a>
+      <a class="path" href="/#claude-eksperti">
+        <p class="path-q">Hoću gotove asistente</p>
+        <p>70 Claude Eksperata. 30 eksperata 135 €. Kompletan tim od 70 je 285 €.</p>
+      </a>
+      <a class="path" href="/#ai-profit-lab">
+        <p class="path-q">Hoću zajednicu i podršku</p>
+        <p>AI Profit Lab. {ONE_EURO}</p>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="programi">
   <div class="wrap">
     <h2>Programi</h2>
-    <p class="measure">Pet stvari koje i dalje drži na mapi. Ime otvara kratku stranu ovde. Dugme otvara postojeću prijavu.</p>
     <div class="rows">
-      <article class="row" id="ai-profit-lab">
-        <h3><a href="/programi/ai-profit-lab/">AI Profit Lab</a></h3>
-        <div>
-          <p>Zajednica u kojoj AI prestaje da bude odgovor iz chata i postaje proces, agent i automatizacija.</p>
-          <p class="price">Članarina 57 € mesečno. Kupci kursa prvi mesec plaćaju 1 €.</p>
-        </div>
-        <div class="row-action">{btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se u lab")}</div>
-      </article>
       <article class="row" id="claude-turbo-starter">
-        <h3><a href="/programi/claude-turbo-starter/">Claude Turbo Starter</a></h3>
+        <h3>Claude Turbo Starter</h3>
         <div>
           <p>Video kurs na srpskom: pisanje, istraživanje, učenje, analiza, organizacija i jednostavne aplikacije. Doživotno.</p>
-          <p class="price">Kataloška cena 97 €, jednom. Aktuelna ponuda je na stranici kursa.</p>
+          <p class="price">97 €, jednom.</p>
         </div>
-        <div class="row-action">{btn("https://vladsdigital.com/sp/claude-turbo-starter/", "Otvori kurs")}</div>
+        {row_actions("/programi/claude-turbo-starter/", btn("https://vladsdigital.com/sp/claude-turbo-starter/", "Kupi kurs"))}
       </article>
       <article class="row" id="claude-eksperti">
-        <h3><a href="/programi/70-claude-eksperata/">70 Claude Eksperata</a></h3>
+        <h3>70 Claude Eksperata</h3>
         <div>
           <p>Gotovi asistenti za marketing, prodaju, sadržaj, analizu i svakodnevne zadatke. Jedno plaćanje.</p>
           <p class="price">30 eksperata 135 €. Kompletan tim od 70 je 285 €.</p>
         </div>
-        <div class="row-action">{btn("https://vladsdigital.com/sp/70-claude-eksperata/", "Otvori ponudu")}</div>
+        {row_actions("/programi/70-claude-eksperata/", btn("https://vladsdigital.com/sp/70-claude-eksperata/", "Otvori ponudu"))}
       </article>
-      <article class="row row-form" id="infocash">
+      <article class="row" id="ai-profit-lab">
+        <h3>AI Profit Lab</h3>
         <div>
-          <h3><a href="/programi/infocash-akcelerator/">InfoCash Akcelerator</a></h3>
-          <p class="price">Upis zatvoren</p>
+          <p>Zajednica u kojoj AI prestaje da bude odgovor iz chata i postaje proces, agent i automatizacija.</p>
+          <p class="price">{ONE_EURO}</p>
         </div>
-        <div class="row-body">
-          <p>Nova grupa kreće za nekoliko meseci. Javni program i cena nisu objavljeni.</p>
-          {notify(("notify-summary", "notify-summary-text", "notify-error", "notify-email", "notify-help", "notify-status"))}
-        </div>
+        {row_actions("/programi/ai-profit-lab/", btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se"))}
       </article>
       <article class="row" id="instagram-dominacija">
-        <h3><a href="/programi/instagram-dominacija/">Instagram Dominacija 2.0</a></h3>
+        <h3>Instagram Dominacija 2.0</h3>
         <div>
           <p>Priručnik ažuriran za 2026: 113 strana, 20 poglavlja, 9 dodataka i 25 promptova. PDF stiže na mejl.</p>
           <p class="price">97 €</p>
         </div>
-        <div class="row-action">{btn("https://vladsdigital.com/checkouts/igd-2-0-checkout/", "Naruči priručnik")}</div>
+        {row_actions("/programi/instagram-dominacija/", btn("https://vladsdigital.com/checkouts/igd-2-0-checkout/", "Naruči priručnik"))}
+      </article>
+      <article class="row" id="infocash">
+        <h3>InfoCash Akcelerator</h3>
+        <div>
+          <p>Nova grupa kreće za nekoliko meseci. Javni program i cena nisu objavljeni.</p>
+          <p class="price">Upis zatvoren</p>
+        </div>
+        <div class="row-action">{details("/programi/infocash-akcelerator/")}<a class="text-link" href="{MAIL}">Piši nam za sledeći upis</a></div>
       </article>
     </div>
   </div>
@@ -397,18 +427,18 @@ PAGES = {
     "index.html": HOME,
     "programi/ai-profit-lab/index.html": stub(
         "AI Profit Lab",
-        "Zajednica AI Profit Lab. Članarina 57 € mesečno, kupci kursa prvi mesec 1 €.",
+        "Zajednica AI Profit Lab. " + ONE_EURO,
         "aipl",
         "AI Profit Lab",
         "Zajednica u kojoj prestaješ da koristiš AI za odgovore i počinješ da gradiš procese, agente i automatizacije.",
         [
             "Tako piše na stranici edukacija: procesi, agenti i automatizacije koji rade umesto tebe.",
-            "Članarina na stranici proizvoda: prvi mesec 1 €, zatim 57 € mesečno. Otkazuješ kad hoćeš.",
-            "Na stranici Claude Turbo Startera piše da je članarina opciona, a da kupci kursa prvi mesec plaćaju 1 €.",
+            ONE_EURO,
+            "Potpuno je opciona i nije potrebna za kurs. Tako piše u pitanjima na stranici Claude Turbo Startera.",
             "Zajednica je na Circle-u. Pristup postojećih članova ide tamo, kupovina ide na stranicu proizvoda.",
         ],
-        btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se u lab")
-        + '\n<a class="text-link" href="https://ai-profit-lab.circle.so/">Otvori zajednicu</a>',
+        btn("https://vladsdigital.com/product/ai-profit-lab-claude-turbo-starter-1e-prvi-mesec/", "Učlani se")
+        + f'\n<a class="text-link" href="{CIRCLE}">Uđi u zajednicu</a>',
     ),
     "programi/claude-turbo-starter/index.html": stub(
         "Claude Turbo Starter",
@@ -419,10 +449,19 @@ PAGES = {
         [
             "Teme sa stranice kursa: pisanje, istraživanje, učenje, analiza, organizacija i jednostavne aplikacije.",
             "Lekcije su na srpskom. Pristup je odmah posle kupovine, preko AI Profit zajednice na Circle-u.",
-            "Kataloška cena je 97 €. Stranica i dalje prikazuje Black Friday cenu od 47 €, uz napomenu da je akcija istekla. Zato dugme vodi na tu stranu, a ne na staru cenu.",
+            "Redovna cena je 97 €, jednom. Na stranici kursa piše da se posle 30.11. cena vraća na 97 €.",
             "Članarina AI Profit Laba nije uslov za kurs.",
         ],
-        btn("https://vladsdigital.com/sp/claude-turbo-starter/", "Otvori kurs"),
+        btn("https://vladsdigital.com/sp/claude-turbo-starter/", "Kupi kurs"),
+        extra="""
+<figure class="proof">
+  <blockquote>
+    <p>Napravi mi plan objava za Instagram za sledeće dve nedelje. Tema je uvod u pilates za početnike.</p>
+  </blockquote>
+  <p>Na istoj strani sledi početak odgovora: plan za 14 dana i osam objava. Prva je „3 greške koje prave početnici”, karusel.</p>
+  <figcaption>Primer zadatka sa <a href="https://vladsdigital.com/sp/claude-turbo-starter/">stranice kursa</a>.</figcaption>
+</figure>
+""",
     ),
     "programi/70-claude-eksperata/index.html": stub(
         "70 Claude Eksperata",
@@ -445,10 +484,9 @@ PAGES = {
         "Upis je zatvoren. Nova grupa kreće za nekoliko meseci.",
         [
             "Javna stranica sa programom, cenom i rezultatima nije objavljena, pa je ovde nema.",
-            "Obaveštenje ide mejlom ka podrska@vladsdigital.com. Adresa se ne čuva na ovom sajtu.",
+            "Sledeći upis ide preko mejla podrska@vladsdigital.com.",
         ],
-        "",
-        extra=notify(("ica-summary", "ica-summary-text", "ica-error", "ica-email", "ica-help", "ica-status")),
+        f'<a class="text-link" href="{MAIL}">Piši nam za sledeći upis</a>',
     ),
     "programi/instagram-dominacija/index.html": stub(
         "Instagram Dominacija 2.0",

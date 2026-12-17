@@ -30,6 +30,18 @@ Kratak trag za opis od 3–5 rečenica na kraju konkursa. Faza 1 je početna str
 - Priloženi skill. Jedna tema po ekranu gde sadržaj to puni, ravne ivice, fotografija u svom okviru bez skrim-a, jedno ulazno kretanje heroja, bez scroll-fade, bez emodžija, dugmad glagol + objekat, forma uvek vidljiva.
 - Tamna podloga je brend iz brifa, ne tehnološki OLED sjaj. Pravi mejl i pravi linkovi ostaju jer konkurs to traži.
 
+## Faza 2
+
+- Ponovo otvorene javne strane 17. decembra 2026: `/sp/claude-turbo-starter/`, proizvod AI Profit Lab za kupce tog kursa, `/sp/70-claude-eksperata/`, `/sp/instagram-dominacija-2-0/` i početna vladsdigital.com.
+- Circle link `https://ai-profit-lab.circle.so/` stoji na početnoj vladsdigital.com. Isti je link u meniju i na strani AI Profit Lab.
+- Uslov za 1€ uzet je iz pitanja na strani kursa („Kupci kursa mogu da je isprobaju prvi mesec za 1€… otkazuju kad god žele”) i iz opisa proizvoda („zatim 57€ mesečno”). Ista rečenica je na početnoj i na strani AI Profit Lab.
+- Redovna cena Claude Turbo Startera na toj strani, posle 30.11, jeste 97 €. Paketi 70 eksperata i dalje pišu 135 € i 285 €. Priručnik i dalje ima `data-igd="cena"` 97.
+- Javnog spiska lekcija nema. Na strani kursa jeste konkretan zadatak (plan objava za pilates) i početak odgovora. To je primer na podstranici, sa izvorom. Za AI Profit Lab nema javnog primera lekcije ili objave, pa primer nije dodat.
+- InfoCash forma za mejl je skinuta. Ostao je mailto ka podrska@vladsdigital.com.
+- UI UX Pro Max nije ponovo pokretan: paket `search.py` nije u ovom checkoutu. Smer iz `design-system/vladsdigital/pages/home.md` je zadržan.
+- Impeccable: `context`, craft-floor i animate. Taste i Emil Kowalski i dalje po pravilima iz faze 1, jer ti skill fajlovi nisu na disku. Primena: dugme odmah ispod opisa, bez praznine, zavesa samo na fotografiji, bez stakla i bez novih fontova.
+- `prefers-reduced-motion` gasi zavesu.
+
 ## Ostalo
 
 - Repozitorijum je novi Origin draft preko cursor-cloud `create-repo`.

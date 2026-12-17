@@ -6,9 +6,11 @@
   if (header) {
     const mark = function () {
       header.classList.toggle("is-stuck", window.scrollY > 8);
+      document.documentElement.style.setProperty("--bar", header.offsetHeight + "px");
     };
     mark();
     window.addEventListener("scroll", mark, { passive: true });
+    window.addEventListener("resize", mark);
   }
 
   if (btn && panel) {

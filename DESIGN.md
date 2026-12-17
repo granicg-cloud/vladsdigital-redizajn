@@ -20,8 +20,8 @@ UI UX Pro Max je za lični brend / edukaciju predložio editorialni poster i jed
 
 ## Pokret
 
-Jedan ulaz heroja (opacity i 8px, 420ms). Dugme se na pritisak skupi na 0.97. Na finom pokazivaču dugme se digne 2px, fotografija u okviru 1.03. Meni pada 8px iz dugmeta, izlaz je kraći. `prefers-reduced-motion` gasi pomeranje.
+Jedan trenutak na prvom ekranu: fotografija se otvori kao zavesa, `clip-path` od uske trake do celog kadra, 680ms, ease-out. Tekst i dugme su odmah tu, bez čekanja. Dugme se na pritisak skupi na 0.97. Na finom pokazivaču dugme se digne 2px, fotografija u okviru 1.03. Meni pada 8px iz dugmeta, izlaz je kraći. `prefers-reduced-motion` gasi pomeranje i zavese.
 
 ## Stranice
 
-Početna je cela. Podstrane programa, projekata i „O meni” su kratke, sa pravim činjenicama i jednim pravim linkom. Faza 2 ih širi.
+Početna vodi na izbor od tri programa, pa na spisak. Podstrane programa, projekata i „O meni” dele isti raspored: natrag, naslov, činjenice, jedno dugme koje kaže šta radi.
