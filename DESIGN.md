@@ -8,9 +8,9 @@ UI UX Pro Max je za lični brend / edukaciju predložio editorialni poster i jed
 
 ## Boja
 
-- Podloga `#141210`, podignuta `#1C1916`, tekst `#F6F1E8`, sporedni `#D2C4B2`.
-- Akcija `#FF7A1A`, tekst na njoj `#1A0C06`. To je živa boja brenda, u istoj porodici kao zlatna iz kataloga, dovoljno svetla da tekst na dugmetu prođe kontrast.
-- Akcent je samo na dugmetu, trenutnoj stavci i selekciji.
+- Podloga `#F7F2E8`, naizmenične sekcije `#EBE2D2`, kartice `#FFFDF8`. Tekst `#1A1714`, sporedni `#5C564E`.
+- Akcija `#FED300`, tekst na njoj `#1A1714`. Žuta nije boja teksta na svetloj podlozi.
+- Akcent je samo na dugmetu i izabranoj stavci birača.
 
 ## Pismo
 

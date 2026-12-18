@@ -278,7 +278,7 @@ def document(title, description, current, main, preload_hero=False, path="", jso
   <meta name="twitter:title" content="{safe_title}">
   <meta name="twitter:description" content="{safe_desc}">
   <meta name="twitter:image" content="{OG_IMAGE}">
-  <meta name="theme-color" content="#141210">
+  <meta name="theme-color" content="#f7f2e8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bc-normal-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/bc-normal-700-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
@@ -287,7 +287,7 @@ def document(title, description, current, main, preload_hero=False, path="", jso
   {linked}
 </head>
 <body>
-  <!-- service · editorial rundown · dark amber · Barlow Condensed + Public Sans -->
+  <!-- service · editorial rundown · warm cream · yellow · Barlow Condensed + Public Sans -->
   {header(current)}
   <main id="sadrzaj">
     {main}

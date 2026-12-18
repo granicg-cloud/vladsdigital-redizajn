@@ -1,21 +1,22 @@
 :root {
-  --bg: #141210;
-  --bg-raise: #1c1916;
-  --ink: #f6f1e8;
-  --muted: #d2c4b2;
-  --line: rgba(246, 241, 232, 0.16);
-  --amber: #ff7a1a;
-  --amber-ink: #1a0c06;
-  --amber-hover: #ff8c33;
-  --danger: #ffb1a3;
-  --focus: #ffd7b0;
+  --bg: #f7f2e8;
+  --bg-raise: #ebe2d2;
+  --bg-card: #fffdf8;
+  --ink: #1a1714;
+  --muted: #5c564e;
+  --line: rgba(26, 23, 20, 0.16);
+  --amber: #fed300;
+  --amber-ink: #1a1714;
+  --amber-hover: #f0c400;
+  --danger: #8a2a22;
+  --focus: #1a1714;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --sans: "Public Sans", "Segoe UI", sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --header: 4rem;
   --latin: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   --latin-ext: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @font-face {
@@ -480,7 +481,7 @@ p {
 .hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(20, 18, 16, 0.04) 28%, #141210 100%);
+  background: linear-gradient(180deg, rgba(247, 242, 232, 0) 55%, var(--bg) 100%);
   pointer-events: none;
 }
 
@@ -566,7 +567,7 @@ p {
   }
 
   .hero-shade {
-    background: linear-gradient(90deg, rgba(20, 18, 16, 0.05) 18%, rgba(20, 18, 16, 0.62) 68%, #141210 90%);
+    background: linear-gradient(90deg, rgba(247, 242, 232, 0) 62%, var(--bg) 96%);
   }
 
   .hero-body {
@@ -625,8 +626,12 @@ p {
   line-height: 1;
 }
 
+.pick:has(input:checked) {
+  background: var(--amber);
+}
+
 .pick:has(input:checked) span {
-  color: var(--amber);
+  color: var(--ink);
 }
 
 .pick:focus-within {
@@ -640,7 +645,7 @@ p {
 
 .pick-card {
   display: none;
-  background: var(--bg-raise);
+  background: var(--bg-card);
   padding: 20px 18px 16px;
 }
 
@@ -779,6 +784,11 @@ p {
 
 .band {
   padding-block: 48px;
+  background: var(--bg);
+}
+
+.band:nth-of-type(even) {
+  background: var(--bg-raise);
 }
 
 @media (min-width: 900px) {
@@ -825,7 +835,7 @@ p {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
-  text-decoration-color: rgba(246, 241, 232, 0.45);
+  text-decoration-color: rgba(26, 23, 20, 0.35);
 }
 
 .price {
@@ -961,7 +971,7 @@ blockquote {
   min-height: 48px;
   text-decoration: underline;
   text-underline-offset: 0.2em;
-  text-decoration-color: rgba(246, 241, 232, 0.45);
+  text-decoration-color: rgba(26, 23, 20, 0.35);
   font-weight: 500;
 }
 
@@ -1009,12 +1019,14 @@ blockquote {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: rgba(246, 241, 232, 0.5);
+  text-decoration-color: rgba(26, 23, 20, 0.4);
   transition: color 160ms ease;
 }
 
 [aria-current="page"] {
-  color: var(--amber);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 footer {
@@ -1159,9 +1171,16 @@ input::placeholder {
   .social a:hover,
   .row h3 a:hover,
   .primary a:hover,
-  .pick:hover span,
   .proof figcaption a:hover {
-    color: var(--amber);
+    color: var(--ink);
+  }
+
+  .pick:hover {
+    background: var(--bg-raise);
+  }
+
+  .pick:has(input:checked):hover {
+    background: var(--amber-hover);
   }
 
   .frame img {
@@ -1178,7 +1197,7 @@ input::placeholder {
   }
 
   .row:hover {
-    background: var(--bg-raise);
+    background: var(--bg-card);
   }
 }
 
