@@ -311,26 +311,20 @@ HOME = document(
     "Praktične AI edukacije na srpskom za preduzetnike. Kupovina ide na vladsdigital.com.",
     "home",
     f"""
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1 aria-label="Vladimir Stanković"><span class="given">Vladimir</span><span class="sr-only"> </span><span class="surname">Stanković</span></h1>
-        <p class="lede">Praktične AI edukacije na srpskom za preduzetnike. Nauči da koristiš Claude u svakodnevnom poslu ili napravi automatizaciju uz podršku zajednice.</p>
-        <div class="actions">
-          {btn("/#izbor", "Pronađi program za sebe")}
-        </div>
-      </div>
-      <div class="frame">
-        <img src="/assets/img/podkast.webp" width="1400" height="980" alt="Vladimir Stanković sa slušalicama, za mikrofonom, u studiju podkasta." fetchpriority="high" class="pos-mic">
+<section class="hero" id="izbor">
+  <div class="hero-media">
+    <img src="/assets/img/podkast.webp" width="1400" height="980" alt="Vladimir Stanković sa slušalicama, za mikrofonom, u studiju podkasta." fetchpriority="high" class="pos-mic">
+    <div class="hero-shade" aria-hidden="true"></div>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-copy">
+      <p class="hero-name">Vladimir Stanković</p>
+      <h1 id="izbor-naslov">Nauči da koristiš Claude u svakodnevnom poslu.</h1>
+      <p class="lede">Praktične AI edukacije na srpskom za preduzetnike. Automatizacija i podrška zajednice.</p>
+      <div class="actions">
+        {btn("/#izbor", "Pronađi program za sebe")}
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band band-short" id="izbor">
-  <div class="wrap">
-    <h2 id="izbor-naslov">Gde da kreneš</h2>
     <form class="picker">
       <div class="picker-layout">
         <fieldset class="picker-options" role="radiogroup" aria-labelledby="izbor-naslov">
@@ -383,6 +377,7 @@ HOME = document(
     </form>
   </div>
 </section>
+<p class="hero-facts wrap">Claude Turbo Starter je 97 €, jednom. Nova epizoda podkasta izlazi svake nedelje.</p>
 
 <section class="band" id="programi">
   <div class="wrap">
