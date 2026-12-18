@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://granicg-cloud.github.io/vladsdigital-redizajn/sitemap.xml
