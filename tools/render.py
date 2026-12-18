@@ -330,21 +330,57 @@ HOME = document(
 
 <section class="band band-short" id="izbor">
   <div class="wrap">
-    <h2>Gde da kreneš</h2>
-    <div class="paths">
-      <a class="path" href="/#claude-turbo-starter">
-        <p class="path-q">Tek počinjem</p>
-        <p>Claude Turbo Starter. Kurs na srpskom, od osnova. 97 €, jednom.</p>
-      </a>
-      <a class="path" href="/#claude-eksperti">
-        <p class="path-q">Hoću gotove asistente</p>
-        <p>70 Claude Eksperata. 30 eksperata 135 €. Kompletan tim od 70 je 285 €.</p>
-      </a>
-      <a class="path" href="/#ai-profit-lab">
-        <p class="path-q">Hoću zajednicu i podršku</p>
-        <p>AI Profit Lab. {ONE_EURO}</p>
-      </a>
-    </div>
+    <h2 id="izbor-naslov">Gde da kreneš</h2>
+    <form class="picker">
+      <div class="picker-layout">
+        <fieldset class="picker-options" role="radiogroup" aria-labelledby="izbor-naslov">
+          <legend class="sr-only">Izaberi šta ti treba</legend>
+          <label class="pick">
+            <input type="radio" name="program" value="cts" checked data-announce="Claude Turbo Starter. 97 €, jednom.">
+            <span>Tek počinjem sa AI alatima</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="program" value="eks" data-announce="70 Claude Eksperata. 30 eksperata 135 €. Kompletan tim od 70 je 285 €.">
+            <span>Želim gotove asistente</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="program" value="lab" data-announce="AI Profit Lab. {ONE_EURO}">
+            <span>Želim zajednicu i podršku</span>
+          </label>
+          <label class="pick">
+            <input type="radio" name="program" value="igd" data-announce="Instagram Dominacija 2.0. 97 €.">
+            <span>Želim da rastem na Instagramu</span>
+          </label>
+        </fieldset>
+        <div class="picker-results" aria-live="polite">
+          <p class="sr-only" data-picker-status></p>
+          <article class="pick-card" id="pick-cts">
+            <h3>Claude Turbo Starter</h3>
+            <p>Video kurs na srpskom: pisanje, istraživanje, učenje, analiza, organizacija i jednostavne aplikacije. Doživotno.</p>
+            <p class="price">97 €, jednom.</p>
+            {btn("/programi/claude-turbo-starter/", "Detalji programa")}
+          </article>
+          <article class="pick-card" id="pick-eks">
+            <h3>70 Claude Eksperata</h3>
+            <p>Gotovi asistenti za marketing, prodaju, sadržaj, analizu i svakodnevne zadatke. Jedno plaćanje.</p>
+            <p class="price">30 eksperata 135 €. Kompletan tim od 70 je 285 €.</p>
+            {btn("/programi/70-claude-eksperata/", "Detalji programa")}
+          </article>
+          <article class="pick-card" id="pick-lab">
+            <h3>AI Profit Lab</h3>
+            <p>Zajednica u kojoj AI prestaje da bude odgovor iz chata i postaje proces, agent i automatizacija.</p>
+            <p class="price">{ONE_EURO}</p>
+            {btn("/programi/ai-profit-lab/", "Detalji programa")}
+          </article>
+          <article class="pick-card" id="pick-igd">
+            <h3>Instagram Dominacija 2.0</h3>
+            <p>Priručnik ažuriran za 2026: 113 strana, 20 poglavlja, 9 dodataka i 25 promptova. PDF stiže na mejl.</p>
+            <p class="price">97 €</p>
+            {btn("/programi/instagram-dominacija/", "Detalji programa")}
+          </article>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
 

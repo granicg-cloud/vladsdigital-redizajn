@@ -3,6 +3,28 @@
   const btn = document.querySelector("[data-menu]");
   const panel = document.querySelector("[data-panel]");
 
+  const jump = document.querySelector('.hero a[href$="#izbor"]');
+  const picker = document.getElementById("izbor");
+  if (jump && picker) {
+    jump.addEventListener("click", function (event) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const radio = picker.querySelector("input[type='radio']:checked");
+      event.preventDefault();
+      if (history.pushState) history.pushState(null, "", "#izbor");
+      picker.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (radio) radio.focus({ preventScroll: true });
+    });
+  }
+
+  const pickerForm = document.querySelector(".picker");
+  if (pickerForm) {
+    const status = pickerForm.querySelector("[data-picker-status]");
+    pickerForm.addEventListener("change", function () {
+      const on = pickerForm.querySelector("input[type='radio']:checked");
+      if (status && on) status.textContent = on.getAttribute("data-announce") || "";
+    });
+  }
+
   if (header) {
     const mark = function () {
       header.classList.toggle("is-stuck", window.scrollY > 8);
